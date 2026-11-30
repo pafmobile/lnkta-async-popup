@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LNKTA Async Popup
  * Description: Open one saved Elementor template as an on-demand menu, retaining it until page navigation.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Requires PHP: 7.4
  * Update URI: https://github.com/pafmobile/lnkta-async-popup
  */
@@ -25,7 +25,7 @@ function atm_settings(){
  <form action="options.php" method="post"><?php settings_fields('atm'); ?>
  <table class="form-table"><tr><th>Allowed template IDs</th><td><input required type="text" name="atm_options[templates]" value="<?php echo esc_attr($o['templates']); ?>"><p>Comma-separated, for example: 123,456,789. Each ID must be a published saved Elementor template.</p></td></tr>
  <tr><th>Fallback width (px)</th><td><input type="number" min="280" max="1600" name="atm_options[width]" value="<?php echo esc_attr($o['width']); ?>"><p>Used when the Elementor template has a fluid width. Set the width or maximum width on the template’s outer container to control the panel size.</p></td></tr>
- <tr><th>Background preload</th><td><label><input type="checkbox" name="atm_options[preload]" value="1" <?php checked($o['preload'],1); ?>> Load after the main page finishes, during browser idle time.</label><p>Off: load only on the first click. On: faster first opening, with an extra background page request.</p></td></tr></table>
+ <tr><th>Background preload</th><td><label><input type="checkbox" name="atm_options[preload]" value="1" <?php checked($o['preload'],1); ?>> Load after the public page finishes, during browser idle time.</label><p>Elementor's editor preview loads popups on click.</p></td></tr></table>
  <?php submit_button(); ?></form><p>In your header icon set Link to <code>#async-menu-123</code> (replace 123 with the template ID). Use a descriptive accessible label, such as “Open menu”.</p>
  <p>For an ACF image or gallery, append the field name to the link, for example <code>#async-menu-123-gallery</code>. Add <code>allow="gallery"</code> to the template’s <code>[atm_acf_media]</code> shortcode to accept that field.</p>
  <?php if(array_filter(atm_ids(),function($id){return !atm_valid($id);})) echo '<p><strong>Template must be a published, non-password-protected Elementor saved template.</strong></p>'; ?>
@@ -55,9 +55,10 @@ add_action('template_redirect', function() {
 add_filter('template_include', function($path){ return atm_frame_request() ? __DIR__.'/frame.php' : $path; },99);
 add_action('wp_enqueue_scripts',function(){
  $o=atm_options(); if(atm_frame_request() || !atm_ids() || !did_action('elementor/loaded')) return;
- wp_enqueue_style('atm-menu',plugins_url('menu.css',__FILE__),[],'1.2.1');
- wp_enqueue_script('atm-menu',plugins_url('menu.js',__FILE__),[],'1.2.1',true);
- wp_localize_script('atm-menu','ATMMenu',['ids'=>array_values(array_filter(atm_ids(),'atm_valid')),'width'=>$o['width'],'preload'=>(bool)$o['preload']]);
+ $preload = !empty($o['preload']) && !\Elementor\Plugin::instance()->preview->is_preview_mode();
+ wp_enqueue_style('atm-menu',plugins_url('menu.css',__FILE__),[],'1.2.2');
+ wp_enqueue_script('atm-menu',plugins_url('menu.js',__FILE__),[],'1.2.2',true);
+ wp_localize_script('atm-menu','ATMMenu',['ids'=>array_values(array_filter(atm_ids(),'atm_valid')),'width'=>$o['width'],'preload'=>$preload]);
 });
 
 function atm_youtube_embed_url($value) {

@@ -1,9 +1,9 @@
-LNKTA Async Popup 1.2.1
+LNKTA Async Popup 1.2.2
 
 1. Upload the ZIP through Plugins > Add New > Upload Plugin. When updating an existing installation, replace the current version.
 2. In Settings > LNKTA Async Popup, allow the IDs of the published Elementor templates you want to open, separated by commas.
 3. Set a link to #async-menu-123, replacing 123 with the template ID. Give icon links an accessible label. Links inside another async template can open a different allowed template in the same panel.
-4. Optional: turn on background preload. It loads allowed templates linked from the page when the browser is idle and respects Save-Data.
+4. Optional: turn on background preload. It loads allowed templates linked from the public page when the browser is idle and respects Save-Data. Elementor's editor preview loads popups on click.
 5. To close a template from within it, link to #async-menu-close.
 
 Sizing: The panel centers on screen and follows the template's rendered outer-container width and content height. Define a width or max-width on the outer container in Elementor. Templates with fluid width use the saved fallback width (420 px by default). Height and width fit within the viewport with a 16 px gutter. Tall templates scroll inside the panel. Viewport-relative heights resolve against the available viewport height. Responsive styles still apply inside the iframe.

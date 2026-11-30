@@ -89,5 +89,5 @@ form.form-state-error .atm-form-message[data-e-type="e-form-error-message"]{disp
  <p class="atm-form-message" data-element_type="e-form-error-message" data-e-type="e-form-error-message" role="alert" tabindex="-1"><?php esc_html_e('Your message could not be sent. Please try again.', 'async-template-menu'); ?></p>
 </template>
 <?php wp_footer(); ?>
-<script src="<?php echo esc_url(add_query_arg('ver', '1.2.1', plugins_url('frame.js', __FILE__))); ?>"></script>
+<script src="<?php echo esc_url(add_query_arg('ver', '1.2.2', plugins_url('frame.js', __FILE__))); ?>"></script>
 </body></html>
